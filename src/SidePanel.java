@@ -13,6 +13,8 @@ import javax.swing.JTextArea;
 
 /** Shows the player's supplies, the legend and the latest events. */
 public class SidePanel extends JPanel {
+    private static final long serialVersionUID = 1L;
+
     private WSS game;
     private JLabel turnLabel = new JLabel();
     private JLabel goldLabel = new JLabel();
@@ -71,14 +73,16 @@ public class SidePanel extends JPanel {
         for (Terrain t : terrains) {
             html += swatch(MapPanel.terrainColor(t), "&#9632;") + " " + t.getName() + "&nbsp; ";
         }
-        html += "<br>" + swatch(new Color(30, 110, 220), "W") + " water&nbsp; " + swatch(new Color(210, 80, 40), "F")
-                + " food&nbsp; " + swatch(new Color(200, 160, 0), "G") + " gold&nbsp; "
+        html += "<br>" + swatch(new Color(30, 110, 220), "W") + " water&nbsp; "
+                + swatch(new Color(210, 80, 40), "F") + " food&nbsp; "
+                + swatch(new Color(200, 160, 0), "G") + " gold&nbsp; "
                 + swatch(new Color(130, 50, 170), "T") + " trader&nbsp; (ring = repeating)</html>";
         return html;
     }
 
     private String swatch(Color c, String text) {
-        return String.format("<b><font color=#%02x%02x%02x>%s</font></b>", c.getRed(), c.getGreen(), c.getBlue(), text);
+        return String.format("<b><font color=#%02x%02x%02x>%s</font></b>",
+                c.getRed(), c.getGreen(), c.getBlue(), text);
     }
 
     private void addRow(JPanel panel, JComponent row) {

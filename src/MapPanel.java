@@ -10,6 +10,7 @@ import javax.swing.JPanel;
 
 /** Draws the map as colored terrain squares with item icons, the player and the path so far. */
 public class MapPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
     private static final int CELL = 40;
 
     private WSS game;

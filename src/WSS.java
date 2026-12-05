@@ -1,10 +1,13 @@
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import javax.swing.SwingUtilities;
 
 /** The Wilderness Survival System game: sets up the map and player and runs the turns. */
 public class WSS {
-    public static final String[] VISIONS = { "FocusedVision", "CautiousVision", "KeenEyedVision", "FarSightVision" };
+    public static final String[] VISIONS = {
+        "FocusedVision", "CautiousVision", "KeenEyedVision", "FarSightVision"
+    };
     public static final String[] BRAINS = { "SafeBrain", "FastBrain" };
     private static final String[] DIFFICULTIES = { "easy", "medium", "hard" };
     private static final int MAX_STRENGTH = 25;
@@ -31,7 +34,12 @@ public class WSS {
         boolean all = false;
         for (int i = 0; i < args.length; i++) {
             if (args[i].equals("--seed") && i + 1 < args.length) {
-                seed = Long.parseLong(args[++i]);
+                try {
+                    seed = Long.parseLong(args[++i]);
+                } catch (NumberFormatException e) {
+                    System.out.println("The seed must be a whole number, e.g. --seed 426");
+                    return;
+                }
             } else if (args[i].equals("--gui")) {
                 gui = true;
             } else if (args[i].equals("--all")) {
@@ -44,7 +52,7 @@ public class WSS {
         if (all) {
             game.runAll();
         } else if (gui) {
-            javax.swing.SwingUtilities.invokeLater(() -> new GameWindow(game));
+            SwingUtilities.invokeLater(() -> new GameWindow(game));
         } else {
             game.run();
         }
@@ -85,6 +93,9 @@ public class WSS {
     private int askNumber(String prompt, int min, int max, int fallback) {
         while (true) {
             System.out.print(prompt);
+            if (!in.hasNextLine()) {
+                return fallback;
+            }
             String line = in.nextLine().trim();
             if (line.isEmpty()) {
                 return fallback;
@@ -104,6 +115,9 @@ public class WSS {
     private int askDifficulty() {
         while (true) {
             System.out.print("Difficulty (easy/medium/hard) [medium]: ");
+            if (!in.hasNextLine()) {
+                return Map.MEDIUM;
+            }
             String line = in.nextLine().trim().toLowerCase();
             if (line.isEmpty()) {
                 return Map.MEDIUM;

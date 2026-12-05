@@ -9,9 +9,9 @@ public enum Move {
     WEST(-1, 0, "W"),
     NORTH_WEST(-1, -1, "NW");
 
-    private int dx;
-    private int dy;
-    private String label;
+    private final int dx;
+    private final int dy;
+    private final String label;
 
     Move(int dx, int dy, String label) {
         this.dx = dx;

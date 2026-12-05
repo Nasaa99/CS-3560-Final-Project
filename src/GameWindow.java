@@ -12,6 +12,8 @@ import javax.swing.UIManager;
 
 /** The optional Swing window. It only displays the game; all the rules stay in the model classes. */
 public class GameWindow extends JFrame {
+    private static final long serialVersionUID = 1L;
+
     private WSS game;
     private MapPanel mapPanel;
     private SidePanel sidePanel;

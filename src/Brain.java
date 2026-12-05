@@ -49,7 +49,8 @@ public abstract class Brain {
             note += name + " low, none in sight -> ";
         }
         if (needsRest(player)) {
-            return rest(player, note + "strength low (" + player.getStrength() + "/" + player.getMaxStrength() + ") -> resting");
+            String strength = player.getStrength() + "/" + player.getMaxStrength();
+            return rest(player, note + "strength low (" + strength + ") -> resting");
         }
         Path path = headEast(player, map);
         if (path == null) {
@@ -65,7 +66,8 @@ public abstract class Brain {
         int x = player.getX();
         int y = player.getY();
         String name = water ? "water" : "food";
-        String level = water ? player.getWater() + "/" + player.getMaxWater() : player.getFood() + "/" + player.getMaxFood();
+        String level = water ? player.getWater() + "/" + player.getMaxWater()
+                : player.getFood() + "/" + player.getMaxFood();
         Path path;
         if (water) {
             path = pickSupply(vision.closestWater(map, x, y), vision.secondClosestWater(map, x, y));

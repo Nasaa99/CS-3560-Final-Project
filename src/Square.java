@@ -3,10 +3,10 @@ import java.util.List;
 
 /** One cell of the map: its terrain and any items on it. */
 public class Square {
-    private int x;
-    private int y;
+    private final int x;
+    private final int y;
     private Terrain terrain;
-    private List<Item> items = new ArrayList<>();
+    private final List<Item> items = new ArrayList<>();
 
     public Square(int x, int y, Terrain terrain) {
         this.x = x;

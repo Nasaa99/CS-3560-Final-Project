@@ -66,7 +66,8 @@ public class Map {
 
     /** Hard: rough random terrain, a desert band through the middle, and mountain ridges with two passes. */
     private void generateHard() {
-        Terrain[] mix = { Terrain.PLAINS, Terrain.PLAINS, Terrain.FOREST, Terrain.FOREST, Terrain.SWAMP, Terrain.DESERT };
+        Terrain[] mix = { Terrain.PLAINS, Terrain.PLAINS, Terrain.FOREST, Terrain.FOREST,
+            Terrain.SWAMP, Terrain.DESERT };
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 Terrain t = mix[random.nextInt(mix.length)];
@@ -85,7 +86,7 @@ public class Map {
         }
     }
 
-    /** Puts an item on about `percent`% of the squares. Food and water repeat `repeatPercent`% of the time. */
+    /** Puts an item on about percent% of the squares. Food and water repeat repeatPercent% of the time. */
     private void placeItems(int percent, int repeatPercent) {
         for (int x = 1; x < width; x++) {
             for (int y = 0; y < height; y++) {

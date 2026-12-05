@@ -6,11 +6,11 @@ public class Terrain {
     public static final Terrain SWAMP = new Terrain("Swamp", 's', 3, 1, 2);
     public static final Terrain MOUNTAIN = new Terrain("Mountain", 'M', 4, 2, 2);
 
-    private String name;
-    private char symbol;
-    private int moveCost;
-    private int waterCost;
-    private int foodCost;
+    private final String name;
+    private final char symbol;
+    private final int moveCost;
+    private final int waterCost;
+    private final int foodCost;
 
     public Terrain(String name, char symbol, int moveCost, int waterCost, int foodCost) {
         this.name = name;
